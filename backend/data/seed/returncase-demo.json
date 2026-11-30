@@ -8,6 +8,13 @@
       "color": "blue"
     },
     {
+      "id": "K-1002",
+      "name": "Piotr Nowak",
+      "role": "Klient",
+      "initials": "PN",
+      "color": "blue"
+    },
+    {
       "id": "P-2001",
       "name": "Marek Zieliński",
       "role": "Pracownik",
@@ -128,6 +135,49 @@
         }
       ],
       "accountId": "K-1001"
+    },
+    {
+      "number": "ZAM-1004",
+      "status": "paid",
+      "items": [
+        {
+          "id": "1004-1",
+          "name": "Kurtka granatowa L",
+          "keywords": [
+            [
+              "kurtka"
+            ],
+            [
+              "granatowa"
+            ],
+            [
+              "l"
+            ]
+          ],
+          "quantity": 1
+        }
+      ],
+      "accountId": "K-1002"
+    },
+    {
+      "number": "ZAM-1005",
+      "status": "paid",
+      "items": [
+        {
+          "id": "1005-1",
+          "name": "Szalik szary",
+          "keywords": [
+            [
+              "szalik"
+            ],
+            [
+              "szary"
+            ]
+          ],
+          "quantity": 1
+        }
+      ],
+      "accountId": "K-1002"
     }
   ],
   "cases": [
@@ -145,7 +195,22 @@
           "ul. Przykładowa 10",
           "30-001 Kraków"
         ]
-      }
+      },
+      "amountGrosz": 14990,
+      "history": [
+        {
+          "date": "2026-11-17",
+          "description": "Klient zgłosił zwrot."
+        },
+        {
+          "date": "2026-11-20",
+          "description": "Przyjęto paczkę w magazynie."
+        },
+        {
+          "date": "2026-11-23",
+          "description": "Wypłacono zwrot."
+        }
+      ]
     },
     {
       "id": "ZG-2026-002",
@@ -153,7 +218,44 @@
       "orderNumber": "ZAM-1003",
       "type": "Reklamacja",
       "status": "awaitingDecision",
-      "payout": "awaitingDecision"
+      "payout": "awaitingDecision",
+      "amountGrosz": 18900,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "description": "Klient złożył reklamację."
+        }
+      ]
+    },
+    {
+      "id": "ZG-2026-003",
+      "accountId": "K-1002",
+      "orderNumber": "ZAM-1004",
+      "additionalOrderNumbers": [
+        "ZAM-1005"
+      ],
+      "type": "Zwrot",
+      "status": "awaitingShipment",
+      "payout": "awaitingPackage",
+      "shipment": {
+        "number": "ZW-2026-003",
+        "address": [
+          "Magazyn RETURNCASE",
+          "ul. Przykładowa 10",
+          "30-001 Kraków"
+        ]
+      },
+      "amountGrosz": 32980,
+      "history": [
+        {
+          "date": "2026-11-26",
+          "description": "Klient zgłosił zwrot."
+        },
+        {
+          "date": "2026-11-27",
+          "description": "Zaakceptowano zgłoszenie i przekazano instrukcję odesłania."
+        }
+      ]
     }
   ]
 }

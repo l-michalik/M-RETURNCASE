@@ -1,6 +1,7 @@
 import { Avatar, Button, DropdownMenu, Flex, Text, Theme } from '@radix-ui/themes'
 import { useEffect, useState } from 'react'
 import { CustomerPanel } from './customer/CustomerPanel'
+import { StaffPanel } from './staff/StaffPanel'
 import type { DemoData } from './demoData'
 
 const backendStatusLabels = {
@@ -156,12 +157,11 @@ function App() {
         </div>
       </header>
       {isStaffView ? (
-        <main className="page-width">
-          <h1>Panel pracownika</h1>
-          <p className="intro">Przegląd i obsługa zgłoszeń klientów.</p>
-          <p className="availability">Aplikacja jest w przygotowaniu.</p>
-          <p role="status">{backendStatusLabels[backendStatus]}</p>
-        </main>
+        <StaffPanel
+          accounts={demoData.accounts}
+          cases={demoData.cases}
+          backendStatusLabel={backendStatusLabels[backendStatus]}
+        />
       ) : (
         <CustomerPanel
           key={activeAccount.id}

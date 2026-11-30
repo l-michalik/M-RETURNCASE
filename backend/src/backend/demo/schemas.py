@@ -1,6 +1,7 @@
+from datetime import date
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field, PositiveInt
+from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt
 
 
 class Account(BaseModel):
@@ -30,10 +31,18 @@ class Shipment(BaseModel):
     address: list[str]
 
 
+class CaseHistoryEvent(BaseModel):
+    date: date
+    description: str
+
+
 class CustomerCase(BaseModel):
     id: str
     accountId: str
     orderNumber: str
+    additionalOrderNumbers: list[str] = Field(default_factory=list)
+    amountGrosz: NonNegativeInt | None = None
+    history: list[CaseHistoryEvent] = Field(default_factory=list)
     type: Literal["Zwrot", "Reklamacja"]
     status: Literal["completed", "awaitingDecision", "awaitingShipment"]
     payout: Literal["paid", "awaitingDecision", "awaitingPackage"]

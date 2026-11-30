@@ -1,18 +1,6 @@
 import { Badge, Button, Card } from '@radix-ui/themes'
-import type { DemoCase, DemoOrder } from '../demoData'
+import { caseStatuses, payoutLabels, type DemoCase, type DemoOrder } from '../demoData'
 import type { ReturnDraft } from './utils/returnDraft'
-
-const caseStatuses = {
-  completed: { label: 'Zwrot zakończony', color: 'green' },
-  awaitingDecision: { label: 'Oczekuje na decyzję', color: 'amber' },
-  awaitingShipment: { label: 'Oczekuje na odesłanie', color: 'blue' },
-} as const
-
-const payoutLabels = {
-  paid: 'Wypłacono',
-  awaitingDecision: 'Oczekuje na decyzję',
-  awaitingPackage: 'Oczekuje na przyjęcie paczki',
-}
 
 type CustomerCasesProps = {
   orders: readonly DemoOrder[]
@@ -51,6 +39,7 @@ export function CustomerCases({ orders, cases, draft, onResumeDraft }: CustomerC
       )}
       <ul className="return-cases">
         {cases.map((entry) => {
+          const orderNumbers = [entry.orderNumber, ...(entry.additionalOrderNumbers ?? [])]
           const status = caseStatuses[entry.status]
           const shipment = entry.status === 'awaitingShipment' ? entry.shipment : null
           const packageDocument = shipment && [
@@ -58,7 +47,7 @@ export function CustomerCases({ orders, cases, draft, onResumeDraft }: CustomerC
             '',
             `Numer zwrotu: ${shipment.number}`,
             `Numer zgłoszenia: ${entry.id}`,
-            `Numer zamówienia: ${entry.orderNumber}`,
+            `${orderNumbers.length > 1 ? 'Numery zamówień' : 'Numer zamówienia'}: ${orderNumbers.join(', ')}`,
             '',
             'Adres odesłania:',
             ...shipment.address,
@@ -79,8 +68,8 @@ export function CustomerCases({ orders, cases, draft, onResumeDraft }: CustomerC
 
                 <dl className="case-facts">
                   <div>
-                    <dt>Zamówienie</dt>
-                    <dd>{entry.orderNumber}</dd>
+                    <dt>{orderNumbers.length > 1 ? 'Zamówienia' : 'Zamówienie'}</dt>
+                    <dd>{orderNumbers.join(', ')}</dd>
                   </div>
                   <div>
                     <dt>Status wypłaty</dt>

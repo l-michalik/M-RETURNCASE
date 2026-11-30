@@ -24,6 +24,9 @@ export type DemoCase = {
   id: string
   accountId: string
   orderNumber: string
+  additionalOrderNumbers?: readonly string[]
+  amountGrosz?: number | null
+  history?: readonly { date: string; description: string }[]
   type: 'Zwrot' | 'Reklamacja'
   status: 'completed' | 'awaitingDecision' | 'awaitingShipment'
   payout: 'paid' | 'awaitingDecision' | 'awaitingPackage'
@@ -37,4 +40,16 @@ export type DemoData = {
   accounts: readonly DemoAccount[]
   orders: readonly DemoOrder[]
   cases: readonly DemoCase[]
+}
+
+export const caseStatuses = {
+  completed: { label: 'Zwrot zakończony', color: 'green' },
+  awaitingDecision: { label: 'Oczekuje na decyzję', color: 'amber' },
+  awaitingShipment: { label: 'Oczekuje na odesłanie', color: 'blue' },
+} as const
+
+export const payoutLabels = {
+  paid: 'Wypłacono',
+  awaitingDecision: 'Oczekuje na decyzję',
+  awaitingPackage: 'Oczekuje na przyjęcie paczki',
 }

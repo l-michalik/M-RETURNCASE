@@ -54,11 +54,11 @@ export function CustomerPanel({ accountId, orders, cases }: CustomerPanelProps) 
   const showCases = activeSection === 'cases'
 
   return (
-    <main className="page-width customer-panel">
+    <main className="page-width workspace-panel">
       <Theme accentColor="blue" grayColor="slate" hasBackground={false}>
         <h1>Panel klienta</h1>
-        <div className="customer-layout">
-          <nav className="customer-navigation" aria-label="Panel klienta">
+        <div className="workspace-layout">
+          <nav className="workspace-navigation" aria-label="Panel klienta">
             <a href="#zamowienia" aria-current={showCases ? undefined : 'page'}>
               Zamówienia
             </a>
@@ -67,7 +67,7 @@ export function CustomerPanel({ accountId, orders, cases }: CustomerPanelProps) 
             </a>
           </nav>
 
-          <section id="zamowienia" className="customer-content" aria-labelledby="orders-heading" hidden={showCases}>
+          <section id="zamowienia" className="workspace-content" aria-labelledby="orders-heading" hidden={showCases}>
             <h2 id="orders-heading">Zamówienia</h2>
             <Table.Root className="orders-table" size={{ initial: '1', sm: '2' }} variant="surface">
               <Table.Header>
@@ -127,7 +127,7 @@ export function CustomerPanel({ accountId, orders, cases }: CustomerPanelProps) 
             </Table.Root>
           </section>
 
-          <section id="zwroty-i-reklamacje" className="customer-content" aria-labelledby="cases-heading" hidden={!showCases}>
+          <section id="zwroty-i-reklamacje" className="workspace-content" aria-labelledby="cases-heading" hidden={!showCases}>
             <h2 id="cases-heading">Zwroty i reklamacje</h2>
             <CustomerCases orders={orders} cases={cases} draft={savedDraft} onResumeDraft={resumeDraft} />
           </section>
