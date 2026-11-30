@@ -41,11 +41,12 @@ function App() {
             <DropdownMenu.Root>
               <DropdownMenu.Trigger>
                 <Button
-                  aria-label={`${activeAccount.name}, ${activeAccount.role}, ID ${activeAccount.id}`}
+                  aria-label={`Menu konta: ${activeAccount.name}`}
                   className="account-trigger"
-                  variant="surface"
+                  variant="ghost"
                   color="gray"
-                  radius="full"
+                  highContrast
+                  radius="large"
                 >
                   <Avatar
                     aria-hidden="true"
@@ -54,15 +55,12 @@ function App() {
                     radius="full"
                     size="2"
                   />
-                  <Flex as="span" className="account-trigger-details" direction="column" align="start">
-                    <Text weight="medium">{activeAccount.name}</Text>
-                    <Text color="gray" size="1">{activeAccount.role} · ID {activeAccount.id}</Text>
-                  </Flex>
+                  <Text className="account-trigger-name" weight="medium">{activeAccount.name}</Text>
                   <DropdownMenu.TriggerIcon />
                 </Button>
               </DropdownMenu.Trigger>
-              <DropdownMenu.Content align="end" sideOffset={8} variant="soft">
-                <DropdownMenu.Label>Przełącz konto demonstracyjne</DropdownMenu.Label>
+              <DropdownMenu.Content align="end" className="account-menu" sideOffset={8} variant="soft">
+                <DropdownMenu.Label>Przełącz konto</DropdownMenu.Label>
                 <DropdownMenu.RadioGroup value={activeAccount.id} onValueChange={selectAccount}>
                   {demoAccounts.map((account) => (
                     <DropdownMenu.RadioItem
@@ -80,7 +78,9 @@ function App() {
                       />
                       <Flex as="span" direction="column">
                         <Text weight="medium">{account.name}</Text>
-                        <Text color="gray" size="1">{account.role} · ID {account.id}</Text>
+                        <Text color="gray" size="1">
+                          {account.role} · ID {account.id}
+                        </Text>
                       </Flex>
                     </DropdownMenu.RadioItem>
                   ))}
