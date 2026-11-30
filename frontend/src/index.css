@@ -1,24 +1,65 @@
 :root {
-  color-scheme: light dark;
-  font: 1rem / 1.6 system-ui, sans-serif;
+  color-scheme: light;
+  --color-background: #fff;
+  --color-text: #172033;
+  --color-muted: #475569;
+  --color-border: #e5eaf2;
+  --color-accent: #254feb;
+  --color-accent-background: #f3f6ff;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 1rem / 1.5 system-ui, sans-serif;
 }
 
 body {
   margin: 0;
 }
 
-main {
-  max-inline-size: 42rem;
+.page-width {
+  inline-size: min(70rem, calc(100% - 2 * clamp(1rem, 5vw, 3rem)));
   margin-inline: auto;
-  padding: clamp(1.5rem, 6vw, 4rem);
+}
+
+.site-header {
+  border-block-end: 1px solid var(--color-border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-block-size: 4.5rem;
+  font-size: 1rem;
+  font-weight: 750;
+  letter-spacing: 0.045em;
+}
+
+main {
+  padding-block: clamp(4rem, 11vw, 9rem);
 }
 
 h1 {
-  font-size: clamp(1.5rem, 5vw, 2.5rem);
-  line-height: 1.2;
-  margin-block: 0 1rem;
+  max-inline-size: 14ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 6vw, 4.75rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
 }
 
-p {
-  margin-block: 0 0.75rem;
+.intro {
+  max-inline-size: 34ch;
+  margin-block: 1.25rem 0;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.availability {
+  inline-size: fit-content;
+  margin-block: 2.5rem 0;
+  padding: 0.75rem 1rem;
+  border-inline-start: 0.1875rem solid var(--color-accent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: var(--color-accent-background);
+  color: var(--color-muted);
 }

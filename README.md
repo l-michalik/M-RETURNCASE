@@ -1,8 +1,8 @@
-# M-RETURNCASE
+# RETURNCASE
 
 ## Project Overview
 
-M-RETURNCASE is a demo for handling online-store returns, exchanges, and complaints.
+RETURNCASE is a demo for handling online-store returns, exchanges, and complaints.
 The repository contains a React start page and a FastAPI application scaffold.
 The [MVP brief](docs/project-brief/initial-brief.md) describes the planned customer
 and staff workflows.

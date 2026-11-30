@@ -1,7 +1,7 @@
 [project]
 name = "backend"
 version = "0.1.0"
-description = "Backend package for the M-RETURNCASE demo store."
+description = "Backend package for the RETURNCASE demo store."
 authors = [
     { name = "Łukasz Michalik", email = "l.michalik@mdbootstrap.com" }
 ]

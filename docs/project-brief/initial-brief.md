@@ -2,7 +2,7 @@
 
 Source: the VINCO project brief `projects/01-obsluga-zwrotow.md` supplied for this repository.
 
-M-RETURNCASE is planned as a standalone app for one demo store. It starts with
+RETURNCASE is planned as a standalone app for one demo store. It starts with
 existing paid orders and uses FastAPI, PostgreSQL, and a React/Vite frontend.
 
 ## Customer and staff workflows
