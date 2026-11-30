@@ -3,32 +3,37 @@
 ## Project Overview
 
 M-RETURNCASE is a demo for handling online-store returns, exchanges, and complaints.
-The repository contains a React start page and a Python package scaffold.
+The repository contains a React start page and a FastAPI application scaffold.
 The [MVP brief](docs/project-brief/initial-brief.md) describes the planned customer
 and staff workflows.
 
 ## Tech Stack
 
 - Frontend uses React, TypeScript, and Vite, with Oxlint for linting.
-- The backend scaffold uses Python and the uv build backend.
-- The MVP plans to use FastAPI, PostgreSQL, and Stripe in test mode.
+- The backend uses Python, FastAPI, Uvicorn, and uv.
+- The MVP plans to use PostgreSQL and Stripe in test mode.
 
 ## Prerequisites
 
 - Node.js 20.19+ on the 20.x line or Node.js 22.12+, with npm.
-- Python 3.13 and uv for working on the backend package.
+- Python 3.13 and uv for running the backend.
 
 ## Quick Start
 
-From the repository root, start the frontend.
+Install the frontend dependencies from the repository root.
 
 ```sh
-cd frontend
-npm ci
-npm run dev
+npm --prefix frontend ci
 ```
 
-Open [the local app](http://localhost:5173).
+Open the repository root in VS Code and press **Cmd+Shift+B** on macOS
+to start both servers in separate terminals.
+
+To start them manually, run `npm run dev` from `frontend/` and
+`uv run uvicorn backend.main:app --reload --port 8001` from `backend/`
+in separate terminals.
+
+Open the [frontend](http://localhost:5173) or the [API docs](http://127.0.0.1:8001/docs).
 
 ## Configuration
 
@@ -40,7 +45,7 @@ and [backend/pyproject.toml](backend/pyproject.toml).
 ## Project Structure
 
 - [frontend/](frontend/) contains the browser application and its build tooling.
-- [backend/](backend/) contains the Python package scaffold.
+- [backend/](backend/) contains the FastAPI application.
 - [docs/](docs/index.md) contains the project brief and implementation map.
 
 ## Development
