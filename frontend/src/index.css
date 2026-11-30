@@ -114,3 +114,55 @@ h1 {
   background: var(--color-accent-background);
   color: var(--color-muted);
 }
+
+.customer-panel {
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.customer-panel h1 {
+  max-inline-size: none;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.customer-layout {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem;
+  margin-block-start: 2rem;
+}
+
+.customer-navigation {
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.customer-navigation a {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: 0.5rem;
+  background: var(--color-accent-background);
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.customer-content h2 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+}
+
+.orders-table .rt-Badge {
+  white-space: normal;
+}
+
+@media (max-width: 42rem) {
+  .customer-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}

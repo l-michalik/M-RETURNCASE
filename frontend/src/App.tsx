@@ -1,5 +1,6 @@
 import { Avatar, Button, DropdownMenu, Flex, Text, Theme } from '@radix-ui/themes'
 import { useState } from 'react'
+import { CustomerPanel } from './customer/CustomerPanel'
 
 const demoAccounts = [
   { id: 'K-1001', name: 'Anna Wysocka', role: 'Klient', initials: 'AW', color: 'blue' },
@@ -90,15 +91,15 @@ function App() {
           </Theme>
         </div>
       </header>
-      <main className="page-width">
-        <h1>{isStaffView ? 'Panel pracownika' : 'Zwroty, wymiany i\u00a0reklamacje'}</h1>
-        <p className="intro">
-          {isStaffView
-            ? 'Przegląd i obsługa zgłoszeń klientów demonstracyjnego sklepu.'
-            : 'Obsługa zgłoszeń w demonstracyjnym sklepie internetowym.'}
-        </p>
-        <p className="availability">Aplikacja jest w przygotowaniu.</p>
-      </main>
+      {isStaffView ? (
+        <main className="page-width">
+          <h1>Panel pracownika</h1>
+          <p className="intro">Przegląd i obsługa zgłoszeń klientów.</p>
+          <p className="availability">Aplikacja jest w przygotowaniu.</p>
+        </main>
+      ) : (
+        <CustomerPanel />
+      )}
     </>
   )
 }
