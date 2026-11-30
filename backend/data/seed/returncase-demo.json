@@ -1,0 +1,159 @@
+{
+  "accounts": [
+    {
+      "id": "K-1001",
+      "name": "Anna Wysocka",
+      "role": "Klient",
+      "initials": "AW",
+      "color": "blue"
+    },
+    {
+      "id": "P-2001",
+      "name": "Marek Zieliński",
+      "role": "Pracownik",
+      "initials": "MZ",
+      "color": "teal"
+    }
+  ],
+  "orders": [
+    {
+      "number": "ZAM-1001",
+      "status": "paid",
+      "items": [
+        {
+          "id": "1001-1",
+          "name": "Koszulka czarna M",
+          "keywords": [
+            [
+              "koszulka",
+              "koszulkę",
+              "koszulki"
+            ],
+            [
+              "czarna",
+              "czarną",
+              "czarnej"
+            ],
+            [
+              "m"
+            ]
+          ],
+          "quantity": 2
+        },
+        {
+          "id": "1001-2",
+          "name": "Koszulka czarna L",
+          "keywords": [
+            [
+              "koszulka",
+              "koszulkę",
+              "koszulki"
+            ],
+            [
+              "czarna",
+              "czarną",
+              "czarnej"
+            ],
+            [
+              "l"
+            ]
+          ],
+          "quantity": 1
+        },
+        {
+          "id": "1001-3",
+          "name": "Czapka granatowa",
+          "keywords": [
+            [
+              "czapka",
+              "czapkę",
+              "czapki"
+            ],
+            [
+              "granatowa",
+              "granatową",
+              "granatowej"
+            ]
+          ],
+          "quantity": 3
+        }
+      ],
+      "accountId": "K-1001"
+    },
+    {
+      "number": "ZAM-1002",
+      "status": "returned",
+      "items": [
+        {
+          "id": "1002-1",
+          "name": "Bluza szara M",
+          "keywords": [
+            [
+              "bluza",
+              "bluzę",
+              "bluzy"
+            ],
+            [
+              "szara",
+              "szarą",
+              "szarej"
+            ],
+            [
+              "m"
+            ]
+          ],
+          "quantity": 1
+        }
+      ],
+      "accountId": "K-1001"
+    },
+    {
+      "number": "ZAM-1003",
+      "status": "awaitingDecision",
+      "items": [
+        {
+          "id": "1003-1",
+          "name": "Plecak zielony",
+          "keywords": [
+            [
+              "plecak",
+              "plecaka"
+            ],
+            [
+              "zielony",
+              "zielonego"
+            ]
+          ],
+          "quantity": 1
+        }
+      ],
+      "accountId": "K-1001"
+    }
+  ],
+  "cases": [
+    {
+      "id": "ZG-2026-001",
+      "accountId": "K-1001",
+      "orderNumber": "ZAM-1002",
+      "type": "Zwrot",
+      "status": "completed",
+      "payout": "paid",
+      "shipment": {
+        "number": "ZW-2026-001",
+        "address": [
+          "Magazyn RETURNCASE",
+          "ul. Przykładowa 10",
+          "30-001 Kraków"
+        ]
+      }
+    },
+    {
+      "id": "ZG-2026-002",
+      "accountId": "K-1001",
+      "orderNumber": "ZAM-1003",
+      "type": "Reklamacja",
+      "status": "awaitingDecision",
+      "payout": "awaitingDecision"
+    }
+  ]
+}
