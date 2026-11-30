@@ -1,0 +1,13 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Backend package for the M-RETURNCASE demo store."
+authors = [
+    { name = "Łukasz Michalik", email = "l.michalik@mdbootstrap.com" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
